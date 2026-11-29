@@ -32,8 +32,8 @@ from app.services.actual import adjust_depot_balance as actual_adjust_depot_bala
 from app.services.actual import adjust_sub_depot_balances as actual_adjust_sub_depot_balances
 from app.services.actual import reset_sync_and_compact as actual_reset_sync
 from app.mapping.event_types import EVENT_TYPE_GROUPS, get_excluded_event_types
-from app.services.notify import notifications_enabled, notify
-from app.services.scheduler import run_history_sync, run_scheduled_login, run_scheduled_sync, notify_manual_login_attempt
+from app.services.notify import notifications_enabled, notify, notify_manual_login_attempt
+from app.services.scheduler import run_history_sync, run_scheduled_login, run_scheduled_sync
 from app.services.state import mark_sync_failure, mark_sync_success
 
 router = APIRouter()
