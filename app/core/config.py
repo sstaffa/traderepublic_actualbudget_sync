@@ -157,6 +157,7 @@ class Settings:
     discord_webhook_url: str = os.getenv("DISCORD_WEBHOOK_URL", "")
     notify_on_session_expired: bool = _env_bool("NOTIFY_ON_SESSION_EXPIRED", True)
     notify_on_sync_failure: bool = _env_bool("NOTIFY_ON_SYNC_FAILURE", True)
+    notify_on_login_attempt: bool = _env_bool("NOTIFY_ON_LOGIN_ATTEMPT", True)
 
 
 settings = Settings()

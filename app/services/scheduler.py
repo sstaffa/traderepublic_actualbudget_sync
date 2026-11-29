@@ -8,7 +8,7 @@ from app.core.config import settings
 from app.mapping.mapper import map_pytr_to_actual
 from app.services.actual import adjust_depot_balance, adjust_sub_depot_balances, push_transactions
 from app.services.backup import create_backup
-from app.services.notify import notify, notify_sync_failure
+from app.services.notify import notify, notify_sync_failure, notify_login_attempt
 from app.services.state import (
     get_login_catchup,
     load_state,
@@ -398,6 +398,7 @@ async def run_scheduled_login() -> dict:
 
     for attempt in range(1, attempts + 1):
         try:
+            await asyncio.to_thread(notify_login_attempt, attempt, attempts)
             result = await _attempt_login()
             log.info("Scheduled login confirmed on attempt %s/%s", attempt, attempts)
             sync_result = None

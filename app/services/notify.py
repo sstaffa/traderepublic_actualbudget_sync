@@ -60,3 +60,33 @@ def notify_sync_failure(kind: str, error: str) -> None:
     if not settings.notify_on_sync_failure:
         return
     notify(f"tr-sync: {kind} failed", str(error))
+
+def notify_login_attempt(
+    trigger: str = "manual",
+    attempt: int | None = None,
+    max_attempts: int | None = None,
+    hint: str = "",
+) -> None:
+    """Announce that a Trade Republic login attempt has started."""
+    if not settings.notify_on_login_attempt:
+        return
+
+    lines = [f"Trigger: {trigger}"]
+    if attempt is not None:
+        suffix = f"/{max_attempts}" if max_attempts else ""
+        lines.append(f"Attempt: {attempt}{suffix}")
+    if hint:
+        lines.append(hint)
+    notify("tr-sync: Trade Republic login attempt", "\n".join(lines))
+
+def notify_manual_login_attempt() -> None:
+    """Announce a login started by hand from the web UI. Never raises."""
+    try:
+        if not settings.notify_on_login_attempt:
+            return
+        notify(
+            "tr-sync: Trade Republic login attempt",
+            "Manual login started from the web UI.",
+        )
+    except Exception as exc:
+        log.warning("Manual login attempt notification failed: %s", exc)
